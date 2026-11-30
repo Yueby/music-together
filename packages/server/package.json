@@ -28,7 +28,7 @@
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "qrcode": "^1.5.4",
-    "rate-limiter-flexible": "^11.5.0",
+    "rate-limiter-flexible": "^11.6.1",
     "socket.io": "^4.8.4",
     "zod": "^4.6.7"
   },
@@ -36,7 +36,7 @@
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/qrcode": "^1.5.6",
     "@typescript/native": "npm:typescript@~7.0.2",
     "pino-pretty": "^13.2.0",
