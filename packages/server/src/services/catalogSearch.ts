@@ -22,7 +22,6 @@ const NETEASE_ALBUM = 10
 const NETEASE_PLAYLIST = 1000
 
 // The upstream answers are loosely typed JSON; each mapper reads only the fields it needs.
-/* eslint-disable @typescript-eslint/no-explicit-any */
 type Raw = Record<string, any>
 
 /** One QQ desktop search of `searchType`; `null` when the request fails, times out or is refused. */

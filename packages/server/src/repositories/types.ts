@@ -30,7 +30,7 @@ export interface RoomData {
   creatorId: string
   /** 当前在线主持人身份，承担投票否决职责 */
   hostId: string
-  /** 当前主持人的代表 Socket，供旧客户端兼容使用 */
+  /** 当前主持人的代表 Socket，用于时长未知曲目的自动切歌校验 */
   conductorSocketId: string | null
   /** 持久化 admin 用户 ID 集合（离开/回来自动恢复 admin） */
   adminUserIds: Set<string>

@@ -2,7 +2,7 @@ import crypto from 'node:crypto'
 import QRCode from 'qrcode'
 import { QR_STATUS } from '@music-together/shared'
 import type { Playlist } from '@music-together/shared'
-import type { GetUserInfoResult, UserInfoData } from './authProvider.js'
+import type { GetUserInfoResult } from './authProvider.js'
 import { logger } from '../utils/logger.js'
 import { parseCookieString } from '../utils/cookieUtils.js'
 import { readBoundedJson } from '../utils/readBounded.js'
@@ -70,15 +70,6 @@ function rsaEncrypt(data: string | Record<string, unknown>): string {
   const buffer = Buffer.from(str)
   const padded = Buffer.concat([buffer, Buffer.alloc(128 - buffer.length)])
   return crypto.publicEncrypt({ key: RSA_PUBLIC_KEY, padding: crypto.constants.RSA_NO_PADDING }, padded).toString('hex')
-}
-
-function randomString(len = 16): string {
-  const chars = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-  let result = ''
-  for (let i = 0; i < len; i++) {
-    result += chars[Math.floor(Math.random() * chars.length)]
-  }
-  return result
 }
 
 function getGuid(): string {

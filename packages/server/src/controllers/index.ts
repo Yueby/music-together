@@ -35,7 +35,7 @@ export function initializeSocket(io: TypedServer) {
     registerChatController(io, socket)
     registerVoteController(io, socket)
     registerAuthController(io, socket)
-    registerPlaylistController(io, socket)
+    registerPlaylistController(socket)
 
     // 推送初始服务端承载状态；若该身份断线前正在排队则立即重新绑定
     socket.emit(EVENTS.SERVER_CAPACITY_UPDATE, getPublicServerCapacity())

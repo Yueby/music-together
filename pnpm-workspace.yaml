@@ -4,7 +4,10 @@ packages:
 overrides:
   '@modelcontextprotocol/sdk': 1.30.0
   '@hono/node-server': 2.0.12
-  'get-uri@6>basic-ftp': 6.2.1
+  'get-uri@6>basic-ftp': 6.2.6
+  engine.io: 6.6.13
+  ws@8: 8.23.1
+  node-forge: 1.4.4
 
 allowBuilds:
   '@applemusic-like-lyrics/core': false

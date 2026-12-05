@@ -42,7 +42,7 @@ graph TB
 | 分类         | 客户端 → 服务端                                                                                                                     | 服务端 → 客户端                                                                                                                                                 |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Room**     | `room:create`, `room:join`, `room:leave`, `room:list`, `room:settings`, `room:set_role`                                             | `room:created`, `room:state`, `room:user_joined`, `room:user_left`, `room:settings`, `room:error`, `room:list_update`, `room:role_changed`, `room:rejoin_token` |
-| **Player**   | `player:play`, `player:pause`, `player:seek`, `player:next`, `player:prev`, `player:ready`, `player:sync`, `player:sync_request`, `player:set_mode` | `player:prepare`, `player:play`, `player:preload`, `player:pause`, `player:resume`, `player:seek`, `player:sync_response` |
+| **Player**   | `player:play`, `player:pause`, `player:seek`, `player:next`, `player:prev`, `player:ready`, `player:sync_request`, `player:set_mode` | `player:prepare`, `player:play`, `player:preload`, `player:pause`, `player:resume`, `player:seek`, `player:sync_response` |
 | **Queue**    | `queue:add`, `queue:add_batch`, `queue:remove`, `queue:reorder`, `queue:clear`                                                      | `queue:updated`                                                                                                                                                 |
 | **Chat**     | `chat:message`                                                                                                                      | `chat:message`, `chat:history`                                                                                                                                  |
 | **Vote**     | `vote:start`, `vote:cast`                                                                                                           | `vote:started`, `vote:result`                                                                                                                                   |
@@ -206,7 +206,7 @@ interface ChatMessage {
 
 ## 服务端播放时间线与自动续播
 
-- 服务端提交的 `playState` 是播放时间线的唯一来源。`estimateCurrentTime()` 在播放态将 `currentTime` 加上自 `serverTimestamp` 起经过的非负时间，并限制在已知曲目时长内。旧客户端的 `player:sync` 继续执行数据和房间成员校验，通过后仅记录调试日志
+- 服务端提交的 `playState` 是播放时间线的唯一来源。`estimateCurrentTime()` 在播放态将 `currentTime` 加上自 `serverTimestamp` 起经过的非负时间，并限制在已知曲目时长内。客户端不上报播放位置；协议版本 `PROTOCOL_VERSION = 2` 是当前基线，低于它的旧客户端不再兼容，连接后会被提示刷新
 - 任意在线成员都可在曲目结束时发送 `player:next { auto: true, trackId, revision }`。服务端要求当前已提交状态为播放中且曲目和 revision 一致。时长已知时，预期播放位置必须落在曲末 5 秒内。手动切歌继续使用原有权限和限流
 - 提交播放、恢复、播放态定位或刷新链接后的播放时，服务端按剩余时长加 5 秒设置兜底定时器。触发时再次校验房间对象、曲目、revision、播放状态以及待准备和待执行动作，然后进入正常下一首流程。控制动作和房间清理取消旧定时器。该机制覆盖房主断线和客户端未上报结束的情况
 
@@ -318,7 +318,7 @@ interface ChatMessage {
 12. **切歌防抖**：500ms (`PLAYER_NEXT_DEBOUNCE_MS`) 内只拦截同方向重复 NEXT 或重复 PREV；`next → prev` / `prev → next` 可立即反向，避免上一首按钮被共享 cooldown 静默吞掉。`playNextTrackInRoom` / `playPrevTrackInRoom` 将方向感知的 debounce 和队列导航封装在 per-room mutex 内；客户端按钮也仅禁用刚点击的方向
 13. **平台登录隔离限流**：QR 生成、Cookie 验证、`PLAYLIST_GET_MY` 使用独立认证额度（30 次/分钟），2 秒一次的 `AUTH_CHECK_QR` 轮询再单独使用 60 次/分钟额度，均不与播放器/队列控制共享 10 次/5 秒额度；QQ QR session 带 5 分钟 TTL，网易云 SDK 登录请求使用 15 秒有界等待（超时的二维码状态检查视为"仍在等待"而非过期，超时的 Cookie 验证视为临时错误而非 Cookie 过期），酷狗/QQ 登录请求使用 10 秒超时。验证 Cookie 的 `await` 之后会重新确认用户仍在房间、房间仍存在，才写入房间 Cookie 池，避免为已销毁的房间重建账号池
 14. **跨设备启动补偿**：客户端收到计划播放后立即静音预加载，目标 server time 到达时再开始播放；若移动端解码尚未完成，`onload` / `onplay` 会按 `serverTimeToExecute` 重新计算权威位置，避免 `play()`、系统音频焦点或解锁延迟造成固定落后。播放态 seek/resume 同样补偿 timer 迟到时间。漂移硬校正阈值按 NTP 单程不确定性 `RTT / 2 + margin` 计算，而不是完整 RTT，避免约 200–300ms 的稳定落后长期只靠 2% 变速追赶
-15. **代表 Socket**：`RoomState.conductorSocketId` 为旧客户端保留当前房主的代表连接，代表连接切换会广播新的 `ROOM_STATE`。所有成员使用同一服务端播放时间线
+15. **代表 Socket**：`RoomState.conductorSocketId` 记录当前房主的代表连接（时长未知曲目的自动切歌只接受它的上报），代表连接切换会广播新的 `ROOM_STATE`。所有成员使用同一服务端播放时间线
 16. **断线重校准**：NTP 循环绑定 Socket 的 connect/disconnect 生命周期；断线立即清除旧 offset/RTT 样本，重连重新进行快速采样。未校准时计划动作统一立即执行并由后续自动漂移校正收敛，不使用未经校正的本机墙钟安排长定时器
 17. **停止播放统一处理**：`playerService.stopPlayback()` 统一处理"队列为空/清空"场景——清除 currentTrack、emit PLAYER_PAUSE、广播 ROOM_STATE、刷新大厅列表，避免 controller 中重复逻辑。`stopPlaybackSafe()` 提供 mutex 保护版本，`QUEUE_CLEAR` 使用此版本防止与并发 `autoPlayIfEmpty` 竞态
 18. **大厅重连刷新**：`useLobby` 监听 socket `connect` 事件，断线重连后自动重新拉取房间列表

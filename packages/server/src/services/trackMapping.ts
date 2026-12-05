@@ -7,7 +7,6 @@ import { normalizeKugouTemplateCoverUrl } from './coverUrls.js'
  * Raw song data of each music platform → our `Track`. Pure: no cache, no network. Each platform names its fields
  * differently, and the upstream shapes are too dynamic to type strictly, hence the loose `any` access below.
  */
-/* eslint-disable @typescript-eslint/no-explicit-any -- external platform API response shapes */
 
 /** Navigate a dot-separated path in an object (a missing step gives `undefined`). */
 export function navigatePath(data: Record<string, unknown>, path: string): unknown {

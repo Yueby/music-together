@@ -26,7 +26,7 @@ function setup() {
     },
     emit: (event: string, payload: unknown) => emitted.push([event, payload]),
   }
-  registerPlaylistController({} as never, socket as never)
+  registerPlaylistController(socket as never)
   const answers = () => emitted.filter(([name]) => name === EVENTS.PLAYLIST_MY_LIST).map(([, payload]) => payload)
   return { send: handler, answers }
 }

@@ -27,7 +27,6 @@ import { rawToTrack } from './trackMapping.js'
 const LOOKUP_TIMEOUT_MS = 15_000
 
 // The upstream answers are loosely typed JSON; each mapper reads only the fields it needs.
-/* eslint-disable @typescript-eslint/no-explicit-any */
 type Raw = Record<string, any>
 
 type MetingCall = 'song' | 'album' | 'playlist'
