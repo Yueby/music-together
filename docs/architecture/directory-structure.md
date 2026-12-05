@@ -18,7 +18,7 @@ music-together/
 ├── AGENTS.md            # 项目级 AI/Agent 工作约束
 ├── CONTRIBUTING.md      # 贡献指南
 ├── SECURITY.md          # 安全报告策略
-├── vitest.config.ts     # Monorepo 测试配置
+├── vitest.config.mts    # Monorepo 测试配置
 ├── package.json         # 根 package（工作区编排）
 ├── pnpm-workspace.yaml  # pnpm 工作区定义
 ├── pnpm-lock.yaml
@@ -75,7 +75,7 @@ src/
 │   │   ├── AccountDialog.tsx   #     音乐账号弹窗（网易云/QQ/酷狗登录、VIP 状态、个人歌单导入，内容是 PlatformHub；入口在房间顶栏的"音乐账号"按钮，桌面为独立图标、移动端在"更多"菜单；`hostRuntime.platformAccounts` 为 false 的宿主不渲染）
 │   │   └── Settings/
 │   │       ├── SettingRow.tsx              # 设置行共享组件
-│   │       ├── RoomSettingsSection.tsx     # 房间设置（名称、密码）
+│   │       ├── RoomSettingsSection.tsx     # 房间设置（名称、密码、个人昵称）
 │   │       ├── MembersSection.tsx          # 成员列表（角色管理）
 │   │       ├── PlatformHub.tsx            # 账号弹窗正文：主页（AccountHome）与从它打开的歌单/专辑/每日推荐（PlaylistPage），就地换页；页面栈、标题与返回按钮属于弹窗（`useDialogPages` + `DialogNavBar`），这里只管两页共用的数据；切换平台退出已打开的内容
 │   │       ├── AccountHome.tsx            # 账号主页，照流媒体首页做成**一页滚动的区块**（不是标签页）：我的歌单 → 推荐歌单 → 私人雷达 → 歌手推荐 → 新碟上架；每日推荐是推荐歌单的第一块普通磁贴；平台不支持的区块合并成一条"暂不提供…"提示；只负责展示与上报选择，不管怎么打开
@@ -84,7 +84,6 @@ src/
 │   │       ├── LoginActions.tsx           # 扫码登录 / Cookie 登录两个按钮（账号卡与各区块的登录提示共用）
 │   │       ├── LoginBanner.tsx            # 账号页**唯一**的登录入口（未登录时置顶；各区块只写"需要登录"的文字，不再各放一组按钮）
 │   │       ├── PlaylistSection.tsx        # 我的歌单封面网格（未登录时给出提示和登录按钮；封面经 useArtworkUrl，微应用同样可见）
-│   │       ├── ProfileSettingsSection.tsx  # 个人设置（昵称）
 │   │       ├── AppearanceSection.tsx       # 外观设置（歌词 + 背景 + 布局）
 │   │       ├── ManualCookieDialog.tsx      # 手动输入 Cookie 弹窗
 │   │       └── QrLoginDialog.tsx           # 通用 QR 扫码登录弹窗（网易云 + 酷狗 + QQ 音乐）

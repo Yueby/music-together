@@ -111,7 +111,7 @@ pnpm exec shadcn add <component-name>
 
 ## 数据与认证说明
 
-- 房间、聊天、投票、认证 Cookie 池均存储在内存中，服务重启后清空。
+- 房间、聊天、投票、认证 Cookie 池均存储在内存中，运行时数据存于内存；服务重启后的房间恢复由加密房间快照负责（`ROOM_SNAPSHOT_ENABLED`，默认开启，见部署文档「房间快照与重启」），快照关闭、过期或无效时重启后清空。
 - 身份由 HttpOnly 签名 Cookie 维护；生产环境必须配置唯一的 `IDENTITY_SECRET`。
 - 音乐平台 Cookie 仅按房间存储于服务端内存，并由客户端 localStorage 恢复；主动登出时才删除客户端 Cookie。
 - 平台个人歌单操作使用当前用户自己的 Cookie，VIP 播放可使用房间内最高等级的可用 Cookie。

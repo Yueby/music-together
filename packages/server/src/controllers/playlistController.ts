@@ -4,10 +4,10 @@ import * as authService from '../services/authService.js'
 import { listUserPlaylists } from '../services/authProvider.js'
 import { roomRepo } from '../repositories/roomRepository.js'
 import { logger } from '../utils/logger.js'
-import type { TypedServer, TypedSocket } from '../middleware/types.js'
+import type { TypedSocket } from '../middleware/types.js'
 import { checkAuthRateLimit } from '../middleware/socketRateLimiter.js'
 
-export function registerPlaylistController(io: TypedServer, socket: TypedSocket) {
+export function registerPlaylistController(socket: TypedSocket) {
   socket.on(EVENTS.PLAYLIST_GET_MY, async (data) => {
     // Validate platform — always answer one that was named, so the client never hangs
     const parsed = platformEventSchema.safeParse(data)

@@ -39,20 +39,6 @@ export const setRoleSchema = z.object({
 })
 
 // ---------------------------------------------------------------------------
-// Room — auto fallback notifications
-// ---------------------------------------------------------------------------
-
-export const roomAutoFallbackSchema = z.object({
-  attemptId: z.string().min(1).max(100),
-  status: z.enum(['trying', 'success', 'failed']),
-  fromSource: z.enum(['netease', 'tencent']),
-  toSource: z.enum(['netease', 'tencent']),
-  trackTitle: z.string().min(1).max(500),
-  reasonType: z.enum(['VIP_REQUIRED', 'COPYRIGHT_RESTRICTED', 'NO_RESOURCE', 'TIMEOUT', 'UNKNOWN']).optional(),
-  reasonDetail: z.string().max(200).optional(),
-})
-
-// ---------------------------------------------------------------------------
 // Player
 // ---------------------------------------------------------------------------
 
@@ -70,13 +56,6 @@ export const playerReadySchema = z.object({
   trackId: z.string().min(1).max(200),
   revision: z.number().int().nonnegative(),
   failed: z.boolean().optional(),
-})
-
-export const playerSyncSchema = z.object({
-  currentTime: z.number().finite().nonnegative(),
-  hostServerTime: z.number().finite().positive().optional(),
-  revision: z.number().int().nonnegative(),
-  trackId: z.string().min(1).max(200),
 })
 
 /**

@@ -41,7 +41,6 @@ export const EVENTS = {
   PLAYER_SEEK: 'player:seek',
   PLAYER_NEXT: 'player:next',
   PLAYER_PREV: 'player:prev',
-  PLAYER_SYNC: 'player:sync',
   PLAYER_SYNC_REQUEST: 'player:sync_request',
   PLAYER_SYNC_RESPONSE: 'player:sync_response',
   PLAYER_SET_MODE: 'player:set_mode',
@@ -93,5 +92,3 @@ export const EVENTS = {
   // Queue insert
   QUEUE_INSERT_AFTER_CURRENT: 'queue:insert_after_current',
 } as const
-
-export type EventName = (typeof EVENTS)[keyof typeof EVENTS]

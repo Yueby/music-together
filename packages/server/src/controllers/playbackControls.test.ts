@@ -184,13 +184,12 @@ describe('playback sync and readiness', () => {
     ])
   })
 
-  it('keeps the server timeline when the host reports a position two seconds behind', async () => {
+  it('answers a sync request from the server timeline', async () => {
     vi.useFakeTimers()
     const { owner, room } = setup()
     const timeline = room.playState
     vi.advanceTimersByTime(10_000)
 
-    await owner.send(EVENTS.PLAYER_SYNC, { trackId: track.id, revision: 2, currentTime: 8, hostServerTime: Date.now() })
     await owner.send(EVENTS.PLAYER_SYNC_REQUEST)
 
     expect(room.playState).toBe(timeline)

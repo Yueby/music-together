@@ -1,4 +1,4 @@
-import { EVENTS, ERROR_CODE, ntpPingSchema, playerNextSchema, playerPlaySchema, playerReadySchema, playerSeekSchema, playerSetModeSchema, playerSyncSchema } from '@music-together/shared'
+import { EVENTS, ERROR_CODE, ntpPingSchema, playerNextSchema, playerPlaySchema, playerReadySchema, playerSeekSchema, playerSetModeSchema } from '@music-together/shared'
 import type { HandlerContext, TypedServer, TypedSocket } from '../middleware/types.js'
 import { createWithPermission, withRateLimitedPermission } from '../middleware/withControl.js'
 import { createWithRoom } from '../middleware/withRoom.js'
@@ -6,7 +6,7 @@ import { roomRepo } from '../repositories/roomRepository.js'
 import * as playerService from '../services/playerService.js'
 import * as roomService from '../services/roomService.js'
 import { estimateCurrentTime } from '../services/syncService.js'
-import { baseLogger, logger } from '../utils/logger.js'
+import { logger } from '../utils/logger.js'
 
 export function registerPlayerController(io: TypedServer, socket: TypedSocket) {
   const withPermission = createWithPermission(io)
@@ -138,14 +138,6 @@ export function registerPlayerController(io: TypedServer, socket: TypedSocket) {
     } catch (err) {
       logger.error('NTP_PING handler error', err, { socketId: socket.id })
     }
-  })
-
-  // Older clients still send position reports. The server clock drives playback.
-  socket.on(EVENTS.PLAYER_SYNC, (raw) => {
-    if (!playerSyncSchema.safeParse(raw).success) return
-    const mapping = roomRepo.getSocketMapping(socket.id)
-    if (!mapping || !roomRepo.get(mapping.roomId)?.users.some((user) => user.id === mapping.userId)) return
-    baseLogger.debug({ roomId: mapping.roomId, socketId: socket.id }, 'Received legacy playback report')
   })
 
   socket.on(EVENTS.PLAYER_SYNC_REQUEST, () => {

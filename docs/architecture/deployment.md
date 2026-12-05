@@ -15,7 +15,7 @@ Docker 容器 (:3001)
 
 GitHub Actions 分为两个阶段：
 
-1. Pull Request 和 main push 都执行依赖安装、Vitest、前端 typecheck/lint、workspace build 和生产依赖 critical 审计。
+1. Pull Request 和 main push 都执行依赖安装、Vitest、客户端、服务端和微应用 typecheck、客户端 lint、workspace build 和生产依赖 high 级别审计。
 2. 只有非 PR 且验证通过后，才构建并推送 `latest` 和 commit SHA 两个 GHCR 标签。
 
 Dependabot 每周检查 pnpm 依赖，并按月检查 GitHub Actions 和 Docker 基础镜像。

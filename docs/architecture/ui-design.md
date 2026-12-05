@@ -145,10 +145,10 @@ import { cn } from '@/lib/utils'
 
 `useHowl` 的 `onloaderror` 处理：
 
-- 首次失败自动重试一次（`retryRef` flag + `howl.load()`）
-- 重试仍失败则 toast 显示歌曲名（`trackTitleRef`）并跳到下一首
-- `onloaderror` 开头有 stale guard（`howlRef.current !== howl`），防止旧 Howl 实例的重试回调影响新曲
-- `loadTrack` 时重置 retry flag 和歌曲名 ref，并清理 `playErrorTimerRef`（防止上一首的 play-error 超时跳过新曲）
+- 工厂的 `allowLoadRetry` 为 `true`（网页端）时，首次失败自动调用 `loadTrack(...)` 重试一次，并带上当前进度与 `getSeekTime`；微应用的工厂为 `false`，不重试。`AUDIO_TOO_LONG` 同样不重试
+- 重试仍失败（或不允许重试）则 toast「本机无法加载「歌曲名」」，停止本机播放并卸载该声音；不会自动跳到下一首
+- `onloaderror` 开头有 stale guard（`desiredPlaybackRef.current?.howl !== howl`），防止旧实例的回调影响新曲
+- `loadTrack` 时清理 `playErrorTimerRef`（防止上一首的 play-error 超时影响新曲）
 - `onload` 和 `onplay` 中对 `howl.duration()` 做 `Number.isFinite` + `> 0` 校验，防止流式加载时无效 duration 写入 store
 - `queueAddSchema` 对 `duration` 做 `z.number().finite().nonnegative()` 校验，从数据入口杜绝无效时长
 

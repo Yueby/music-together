@@ -47,7 +47,8 @@ export const LIMITS = {
   PLAYLIST_ID_MAX_LENGTH: 200,
 } as const
 
-export const PROTOCOL_VERSION = 1
+/** Bump on any wire-incompatible change: clients on another value are told to reload. Version 2 is the baseline; nothing older is supported. */
+export const PROTOCOL_VERSION = 2
 
 export const TIMING = {
   ROOM_GRACE_PERIOD_MS: 60_000,

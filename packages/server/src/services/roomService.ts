@@ -78,7 +78,7 @@ function reconcileRoomRoles(room: RoomData): boolean {
 }
 
 /**
- * 从在线用户中选出当前房主，并为旧客户端保留 conductor Socket。
+ * 从在线用户中选出当前房主，并维护房主的代表 Socket（时长未知的曲目由它上报自动切歌）。
  * 优先级：owner > admin（含临时接管者）> member（按加入顺序）。
  */
 function electConductor(room: RoomData, preferredSocketId?: string): boolean {

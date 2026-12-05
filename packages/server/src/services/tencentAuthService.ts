@@ -1,4 +1,3 @@
-import QRCode from 'qrcode'
 import { LRUCache } from 'lru-cache'
 import { QR_STATUS } from '@music-together/shared'
 import type { Playlist } from '@music-together/shared'
@@ -33,12 +32,6 @@ interface ProfileData {
     name?: string
     encrypt_uin?: string
   }
-}
-
-interface MusicKeyData {
-  musickey?: string
-  musicid?: number
-  refresh_token?: string
 }
 
 interface PlaylistItem {
@@ -401,7 +394,7 @@ export async function checkQrStatus(qrsig: string): Promise<{
       return { status: QR_STATUS.WAITING_SCAN, message: '检查状态失败（响应格式异常）' }
     }
 
-    const [, code, , checkSigUrl, , msg, nickname] = match
+    const [, code, , checkSigUrl, , , nickname] = match
     const mapped = STATUS_MESSAGES[code] ?? { status: 800, message: `未知状态 (${code})` }
 
     logger.info(`QQ QR poll: code=${code}`)

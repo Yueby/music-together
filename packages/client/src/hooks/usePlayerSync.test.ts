@@ -290,7 +290,6 @@ describe('scheduled playback with loading audio', () => {
 
       act(() => vi.advanceTimersByTime(13_250))
       expect(audio.socket.emit).toHaveBeenCalledWith(EVENTS.PLAYER_SYNC_REQUEST)
-      expect(audio.socket.emit.mock.calls.some(([event]) => event === EVENTS.PLAYER_SYNC)).toBe(false)
     })
 
     it('waits for clock calibration before collecting drift samples', () => {

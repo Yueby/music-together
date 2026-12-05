@@ -21,10 +21,10 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Socket.IO-4-010101?logo=socketdotio&logoColor=white" alt="Socket.IO">
-  <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white" alt="Express">
   <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker">
 </p>
 
@@ -65,8 +65,10 @@
 
 ### Prerequisites
 
-- Node.js >= 22
-- pnpm >= 10
+- Node.js >= 24.15.0
+- pnpm >= 11
+
+Production deployments must set a random `IDENTITY_SECRET` of at least 32 characters; local development can use the default development config.
 
 ### Install & Develop
 
@@ -75,6 +77,15 @@ git clone https://github.com/Yueby/music-together.git
 cd music-together
 pnpm install
 pnpm dev
+```
+
+Before committing, run:
+
+```bash
+pnpm test
+pnpm --filter @music-together/client typecheck
+pnpm --filter @music-together/client lint
+pnpm build
 ```
 
 Frontend: http://localhost:5173 | Backend: http://localhost:3001
@@ -86,6 +97,7 @@ Single-image Docker deployment:
 ```bash
 docker run -d --name music-together --restart unless-stopped \
   -p 3001:3001 \
+  -e IDENTITY_SECRET='<random secret, at least 32 characters>' \
   ghcr.io/yueby/music-together:latest
 ```
 
@@ -98,6 +110,7 @@ In default auto mode, the frontend connects back to the current origin automatic
 ```bash
 docker run -d --name music-together --restart unless-stopped \
   -p 3001:3001 \
+  -e IDENTITY_SECRET='<random secret, at least 32 characters>' \
   -e CLIENT_URL=https://music.example.com \
   ghcr.io/yueby/music-together:latest
 ```
@@ -121,7 +134,6 @@ packages/
 
 | Library                                                                                       | Description                   |
 | --------------------------------------------------------------------------------------------- | ----------------------------- |
-| [Howler.js](https://github.com/goldfire/howler.js)                                            | Web audio playback            |
 | [Apple Music-like Lyrics](https://github.com/Steve-xmh/applemusic-like-lyrics)                | Lyrics component (GPL-3.0)    |
 | [Meting](https://github.com/metowolf/Meting)                                                  | Multi-platform music API      |
 | [NeteaseCloudMusicApi Enhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) | NetEase Cloud Music API       |
