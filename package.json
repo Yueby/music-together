@@ -22,9 +22,9 @@
     "pnpm": ">=11"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "kill-port": "^2.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "vitest": "^5.1.2"
   },
   "workspaces": [
