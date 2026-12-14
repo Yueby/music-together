@@ -13,8 +13,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   }
 }
